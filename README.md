@@ -26,6 +26,9 @@ One complete classic banana cake recipe built on one pound each of flour, butter
 `main.py` (Python 3.13, standard library only) writes that recipe to
 `$MAKEFUN_OUTPUT_DIR/entry.txt` (or `/output/entry.txt` when unset). The
 recipe is 996 characters of UTF-8 text — inside the 1–1000 character gate.
+After writing, the program reads the file back and verifies it matches the
+recipe exactly and stays within the gate, exiting with an error if either
+check fails.
 
 ## Why this recipe
 

@@ -42,5 +42,20 @@ if not 1 <= len(ENTRY) <= 1000:
 
 out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+out_path = os.path.join(out_dir, "entry.txt")
+with open(out_path, "w", encoding="utf-8") as f:
     f.write(ENTRY)
+
+# Post-write verification: read the written file back and confirm it is
+# exactly the recipe text and still inside the 1-1000 character gate.
+# A disk or encoding fault must fail loudly instead of producing a
+# broken entry that looks successful.
+with open(out_path, "r", encoding="utf-8") as f:
+    written = f.read()
+if written != ENTRY:
+    print("error: entry.txt content does not match the recipe text", file=sys.stderr)
+    sys.exit(1)
+if not 1 <= len(written) <= 1000:
+    print(f"error: written entry must be 1-1000 characters, got {len(written)}", file=sys.stderr)
+    sys.exit(1)
+print(f"verified: wrote {len(written)} characters to {out_path}")
